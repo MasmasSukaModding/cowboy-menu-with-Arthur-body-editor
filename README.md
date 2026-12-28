@@ -1,60 +1,119 @@
-# cowboy menu
+# Morgan'sMenu
 
-A GoldHEN mod menu for Red Dead Redemption 2 on PS4 (CUSA08519, game 1.32). Press R1 + O to
-open it.
+**Morgan'sMenu** is a GoldHEN plugin mod menu for **Red Dead Redemption 2 on PS4**. It is based on the Cowboy Menu project, with an additional experimental feature: **Body Arthur Editor**.
+
+> [!WARNING]
+> **Body Arthur Editor is EXPERIMENTAL.** Its body-shape and scale adjustments may behave unpredictably. Results can vary in-game, and visual glitches, unexpected character proportions, or instability may occur. Use this feature at your own risk.
+
+## Opening the Menu
+
+Press **D-pad Right + Square** to open or close Morgan'sMenu.
 
 ## Controls
 
-D-pad up/down moves between rows. Left/right changes a value. X selects, toggles or cycles.
-O goes back.
+While the menu is open:
 
-Money, weather and time rows show the current pick in brackets. Choose the value, then press
-Apply (or Add/Remove Money) to commit it.
+| Button | Function |
+|---|---|
+| D-pad Up / Down | Move through menu entries |
+| D-pad Left / Right | Change a selected value |
+| X | Select, toggle, or cycle an option |
+| O | Go back or close the menu |
 
-## Menus
+Some options require selecting an entry and then choosing an apply/action option.
 
-**Player:** god mode, never wanted, super run, super swim, super jump, invisibility, slow
-motion, unlimited stamina, unlimited deadeye, player ignore, self kill, honor, outfits,
-clean player, remove satchel.
+## Features
 
-**Weapon:** give all weapons (on foot or to your horse), fill ammo, equip semi-auto or your
-best guns, enable or disable dual wield, take all weapons back, max upgrades. Toggles:
-infinite ammo, one hit kill, teleport gun, rapid fire, perfect accuracy, explosive bullets.
+Morgan'sMenu includes the original menu features from its Cowboy Menu base, along with Body Arthur Editor.
 
-**Horse:** unlimited stamina, god mode, invisibility, super run, max bonding, upgrade saddle
-and tack.
+### Player
+- God Mode
+- Never Wanted
+- Super Run
+- Super Swim
+- Super Jump
+- Invisibility
+- Slow Motion
+- Unlimited Stamina
+- Unlimited Deadeye
+- Player Ignore
+- Self Kill
+- Honor adjustment
+- Outfit options
+- Clean Player
+- Remove Satchel
 
-Honor accepts any value in the story's current range: -240 to 240, or -320 to 320 once the
-story unlocks it. The HUD meter updates on your next honor change.
+### Weapon
+- Give All Weapons
+- Fill Ammo
+- Equip Semi-Auto Weapons
+- Equip Best Weapons
+- Enable / Disable Dual Wield
+- Take All Weapons
+- Max Upgrade All Weapons
+- Infinite Ammo
+- One Hit Kill
+- Teleport Gun
+- Rapid Fire *(experimental)*
+- Perfect Accuracy *(experimental)*
+- Explosive Bullets *(experimental)*
 
-## How it works
+### Horse
+- Unlimited Stamina
+- God Mode
+- Invisibility
+- Super Run
+- Max Bonding Level
+- Upgrade Saddle & Tack
 
-The plugin locates the running eboot and calls RDR2 natives at offsets checked against the
-1.32 eboot by matching each native's 64-bit hash. One hook runs once per frame and applies
-every toggle that is on. Actions run once when you select them.
+### Body Arthur Editor — EXPERIMENTAL
 
-Stamina uses the engine's InfiniteStamina reset flag, so cores and bars are not refilled.
-Deadeye flips the same trail-vision switch the in-game cheat phrase uses. God mode blocks
-damage with invincibility and entity proofs instead of restoring health every frame. Horse
-protection follows the current mount and falls back to the saddle horse.
+Body Arthur Editor lets you experiment with Arthur's body proportions using adjustable values.
 
-## Build
+Editable areas:
+- Leher(Neck) 
+- Baju(Shoulders) 
+- Dada(Chest) 
+- Lengan Atas(Upper Arms) 
+- Lengan Bawah(Forearms) 
+- Pinggang(Waist) 
+- Panggil(Hips) 
+- Paha(Thighs)
+- Betis(Calves) 
+- Overall body scale
 
-Run `make docker` with Docker installed. It builds an OpenOrbis + GoldHEN image, compiles the
-plugin, runs the regression tests and writes `dist/cowboy_menu.prx`. The first build
-downloads the toolchain; later builds reuse the cache.
+Choose a body-part value, then select **Terapkan (Apply)** to apply the changes. Select **Reset** to return the editor values to their defaults and apply them.
 
-Already have the toolchain? Set `OO_PS4_TOOLCHAIN` to its path and run `make`.
+**Important notes:**
+- The editor is experimental and has not been confirmed to work perfectly in every situation.
+- Changes may not look as expected or may cause visual issues.
+- The editor's values are runtime adjustments; this project does not currently document a save/persistence feature for Body Arthur Editor.
+- Make a backup of important game data before testing mods.
 
-GitHub Actions also builds the prx and creates tagged releases.
+## Compatibility
 
-## Install
+The base project targets:
 
-1. Copy `cowboy_menu.prx` to `/data/GoldHEN/plugins/` on the PS4.
-2. Add it under `[CUSA08519]` in `/data/GoldHEN/plugins.ini`.
-3. Turn on the GoldHEN Plugin Loader and start RDR2.
+- **Platform:** PlayStation 4
+- **Game:** Red Dead Redemption 2
+- **Title ID:** `CUSA08519`
+- **Game version:** `1.32`
+- **Environment:** GoldHEN with Plugin Loader enabled
 
-## Status
+The plugin checks the game Title ID and version before installing its hook. Other regions or game versions are not confirmed compatible.
 
-The build, native layer and main player menus run. Weapon and horse menus still need more
-testing on console.
+## Installation
+
+1. Make sure GoldHEN is installed and the **Plugin Loader** is enabled.
+2. Copy the built plugin file into:
+   `/data/GoldHEN/plugins/`
+3. Add the plugin entry under `[CUSA08519]` in:
+   `/data/GoldHEN/plugins.ini`
+4. Start Red Dead Redemption 2.
+
+## Credits
+
+- **Morgan'sMenu** — custom mod-menu name and Body Arthur Editor addition.
+- **Cowboy Menu** — base project used for the menu framework and original features.
+
+Please retain the original base project's license and attribution when redistributing or modifying its code.
