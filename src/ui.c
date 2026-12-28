@@ -1,4 +1,4 @@
-#include "ui.h"
+##include "ui.h"
 #include "offsets.h"
 #include "natives.h"
 #include <stdio.h>
@@ -138,7 +138,8 @@ void ui_set_root(void (*page)(void)) {
 }
 
 void ui_toggle_open_with_r1_o(void) {
-    int combo = ui_ctrl_pressed(CTRL_RB) && ui_ctrl_pressed(CTRL_CANCEL);
+    // D-pad Kanan + Kotak (0x6DB8C62F = INPUT_FRONTEND_X)
+    int combo = ui_ctrl_pressed(CTRL_RIGHT) && ui_ctrl_pressed(0x6DB8C62Fu);
     int fresh = combo && !s_comboPrev;
     s_comboPrev = combo;
     if (!fresh) return;
@@ -148,7 +149,7 @@ void ui_toggle_open_with_r1_o(void) {
         s_sp = 0;
         s_cursor = 0;
         s_stack[0] = s_root;
-        s_justOpened = 1;       // eat the circle that was part of the combo
+        s_justOpened = 1;       // abaikan tombol combo di frame pembuka
         s_anim = 0.0f;          // play the open-in animation
         s_hotY = -1.0f;         // snap the highlight to the first row
         s_noteTimer = 0;
@@ -227,30 +228,33 @@ static void ui_draw(void) {
     // brand box: COWBOY MENU centered inside the red box above the menu
     const float brandH = 0.046f;
     const float brandY = bannerY - bannerH * 0.5f - brandH * 0.5f - 0.003f;
-    ui_draw_rect(MX + dx, brandY, MW, brandH, 122, 20, 24, 240);
-    ui_draw_text("COWBOY MENU", cx, brandY - 30 * 0.0004f, 30, "title", "F2E9D0", "CENTER");
+    ui_draw_rect(MX + dx, brandY, MW, brandH, 196, 92, 24, 245);
+    ui_draw_text("MORGAN'S MENU", cx, brandY - 30 * 0.0004f, 30, "title", "FFF1D6", "CENTER");
 
     // page box: current page name centered inside
-    ui_draw_rect(MX + dx, bannerY, MW, bannerH, 60, 10, 12, 235);
+    ui_draw_rect(MX + dx, bannerY, MW, bannerH, 104, 58, 26, 240);
     ui_draw_text(s_banner ? s_banner : "Menu", cx, bannerY - 22 * 0.0004f, 22, "body", "E8D9B8", "CENTER");
+
+    // garis bukit pasir di bawah judul
+    ui_draw_rect(MX + dx, bannerY - bannerH * 0.5f - 0.002f, MW, 0.004f, 232, 190, 120, 255);
 
     if (s_itemCount <= 0) return;
 
     // dark body behind the rows
     float bodyH = s_itemCount * rowH;
     float bodyY = firstRowY - rowH * 0.5f + bodyH * 0.5f;
-    ui_draw_rect(MX + dx, bodyY, MW, bodyH, 18, 14, 10, 210);
+    ui_draw_rect(MX + dx, bodyY, MW, bodyH, 62, 42, 22, 225);
 
     // smooth highlight bar: ease toward the cursor row
     float targetY = firstRowY + s_cursor * rowH;
     if (s_hotY < 0.0f) s_hotY = targetY;
     else                s_hotY += (targetY - s_hotY) * 0.35f;
-    ui_draw_rect(MX + dx, s_hotY, MW, rowH, 214, 158, 48, 235);
+    ui_draw_rect(MX + dx, s_hotY, MW, rowH, 232, 168, 88, 240);
 
     for (int i = 0; i < s_itemCount; i++) {
         float cy = firstRowY + i * rowH;
         int hot = (i == s_cursor);
-        const char *hex = hot ? "1A1206" : "D8C9A8";
+        const char *hex = hot ? "1A1206" : "F0DDB4";
         float ty = cy - 0.012f;
         ui_item *it = &s_items[i];
         if (it->kind == UI_SCROLL_INT) {
@@ -273,11 +277,14 @@ static void ui_draw(void) {
     const ui_item *selected = &s_items[s_cursor];
     int scroller = selected->kind == UI_SCROLL_INT || selected->kind == UI_SCROLL_OPT;
     float helpY = firstRowY + (s_itemCount - 0.5f) * rowH + 0.006f;
-    ui_draw_rect(MX + dx, helpY + 0.027f, MW, 0.054f, 18, 14, 10, 235);
+    ui_draw_rect(MX + dx, helpY + 0.050f, MW, 0.100f, 62, 42, 22, 240);
     ui_draw_text(scroller ? "D-pad Left / Right: change" : "D-pad Up / Down: navigate",
                  textL + dx, helpY + 0.003f, 16, "body", "E8D9B8", "LEFT");
     ui_draw_text(scroller ? (selected->apply ? "X: apply    O: back" : "X: next value    O: back") : "X: select    O: back",
                  textL + dx, helpY + 0.026f, 16, "body", "E8D9B8", "LEFT");
+
+    ui_draw_text("Credits: MasmasSukaModding", textL + dx, helpY + 0.052f, 15, "body", "F2A03D", "LEFT");
+    ui_draw_text("Ricardoofnl [Base Menu]", textL + dx, helpY + 0.074f, 15, "body", "F2A03D", "LEFT");
 
     // toast at the bottom-center (toggles + action messages via ui_notify)
     if (s_noteTimer > 0 && s_noteMsg[0]) {
@@ -317,7 +324,7 @@ void ui_tick(void) {
 
     // build the current page's item list
     s_itemCount = 0;
-    s_banner = "cowboy menu";
+    s_banner = "Morgan's Menu";
     void (*page)(void) = s_stack[s_sp];
     if (page) page();
 
