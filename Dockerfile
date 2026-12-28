@@ -12,7 +12,7 @@ ENV OO_PS4_TOOLCHAIN=/opt/ps4
 
 ARG GOLDHEN_COMMIT=bcea3c7ef01dac6d7f9f49ebf9e90fe66d86f5f7
 ADD https://codeload.github.com/GoldHEN/GoldHEN_Plugins_SDK/tar.gz/${GOLDHEN_COMMIT} /tmp/goldhen.tar.gz
-RUN mkdir -p /tmp/goldhen \Morgan'sMenu.prx
+RUN mkdir -p /tmp/goldhen \MorgansMenu.prx
     && tar -xzf /tmp/goldhen.tar.gz -C /tmp/goldhen --strip-components=1 \
     && make -C /tmp/goldhen install AR=llvm-ar-10 \
     && cp /tmp/goldhen/build/crtprx.o /opt/ps4/lib/crtprx.o \
