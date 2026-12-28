@@ -1,7 +1,7 @@
 # goldhen plugin build. ci builds this on linux with the openorbis toolchain + goldhen sdk.
 # OO_PS4_TOOLCHAIN must point at the toolchain with libGoldHEN_Hook.a, crtprx.o and the
 # GoldHEN headers under it (ci does `make install` of the sdk then copies crtprx.o)
-TARGET    := Morgan'sMenu.prx
+TARGET    := cowboy_menu.prx
 TOOLCHAIN := $(OO_PS4_TOOLCHAIN)
 PROJDIR   := src
 INTDIR    := build
