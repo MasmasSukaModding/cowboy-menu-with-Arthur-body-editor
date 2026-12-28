@@ -1,7 +1,7 @@
 # goldhen plugin build. ci builds this on linux with the openorbis toolchain + goldhen sdk.
 # OO_PS4_TOOLCHAIN must point at the toolchain with libGoldHEN_Hook.a, crtprx.o and the
 # GoldHEN headers under it (ci does `make install` of the sdk then copies crtprx.o)
-TARGET    := cowboy_menu.prx
+TARGET    := Morgan'sMenu.prx
 TOOLCHAIN := $(OO_PS4_TOOLCHAIN)
 PROJDIR   := src
 INTDIR    := build
@@ -16,7 +16,7 @@ LDFLAGS := -m elf_x86_64 -pie --script $(TOOLCHAIN)/link.x -e _init --eh-frame-h
            -L$(TOOLCHAIN)/lib $(LIBS)
 CRTPRX  := $(TOOLCHAIN)/lib/crtprx.o
 HOST_CC ?= cc
-DOCKER_IMAGE ?= cowboy-menu-build
+DOCKER_IMAGE ?= Morgans-menu-build
 
 UNAME_S := $(shell uname -s)
 ifeq ($(UNAME_S),Linux)
@@ -39,7 +39,7 @@ $(INTDIR)/%.o: $(PROJDIR)/%.c | $(INTDIR)
 	$(CC) $(CFLAGS) -o $@ $<
 
 $(TARGET): $(OBJS)
-	$(LD) $(OBJS) $(CRTPRX) -o $(INTDIR)/cowboy_menu.elf $(LDFLAGS)
+	$(LD) $(OBJS) $(CRTPRX) -o $(INTDIR)/Morgan'sMenu.elf $(LDFLAGS)
 	$(TOOLCHAIN)/bin/$(CDIR)/create-fself -in=$(INTDIR)/cowboy_menu.elf -out=$(INTDIR)/cowboy_menu.oelf --lib=$(TARGET) --paid 0x3800000000000011
 
 clean:
