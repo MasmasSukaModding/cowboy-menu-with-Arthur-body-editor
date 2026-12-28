@@ -24,6 +24,14 @@ typedef void (*get_player_ped_t)(NativeCtx *);
 
 // per-frame tick on the script thread: the game calls GET_PLAYER_PED constantly, we gate it
 // down to once per rendered frame with GET_FRAME_COUNT, then run input, menu and the toggles.
+void body_page(void);
+
+// menu utama asli + menu Body
+static void root_page(void) {
+    features_build_root();
+    ui_submenu("Body Arthur", body_page);
+}
+
 static void hk_tick(NativeCtx *ctx) {
     Detour_Stub(&g_detour, get_player_ped_t, ctx);   // let the original fill ctx->ret first
 
@@ -44,7 +52,7 @@ int32_t module_start(size_t argc, const void *args) {
     if (pi.base_address == 0) return 0;
 
     g_base = pi.base_address;
-    ui_set_root(features_build_root);
+    ui_set_root(root_page);
     config_load();   // restore saved toggles before the first tick
 
     Detour_Construct(&g_detour, DetourMode_x64);
