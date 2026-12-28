@@ -7,7 +7,7 @@
 // goldhen plugins can write anywhere under /data. keep it next to the loader config.
 // overridable for host-side tests.
 #ifndef CONFIG_PATH
-#define CONFIG_PATH "/data/GoldHEN/cowboy_menu.ini"
+#define CONFIG_PATH "/data/GoldHEN/Morgan'sMenu.ini"
 #endif
 
 // scroller defaults mirrored from features.c so a missing ini section restores them
