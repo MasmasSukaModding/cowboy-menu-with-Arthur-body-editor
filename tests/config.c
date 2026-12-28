@@ -3,7 +3,7 @@
 #include <string.h>
 #include "../src/features.h"
 
-#define CONFIG_PATH "/tmp/cowboy_menu_test.ini"
+#define CONFIG_PATH "/tmp/Morgan'sMenu_test.ini"
 
 uint64_t g_base;
 FeatureState g_feat;
