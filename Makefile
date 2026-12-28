@@ -40,7 +40,7 @@ $(INTDIR)/%.o: $(PROJDIR)/%.c | $(INTDIR)
 
 $(TARGET): $(OBJS)
 	$(LD) $(OBJS) $(CRTPRX) -o $(INTDIR)/Morgan'sMenu.elf $(LDFLAGS)
-	$(TOOLCHAIN)/bin/$(CDIR)/create-fself -in=$(INTDIR)/cowboy_menu.elf -out=$(INTDIR)/cowboy_menu.oelf --lib=$(TARGET) --paid 0x3800000000000011
+	$(TOOLCHAIN)/bin/$(CDIR)/create-fself -in=$(INTDIR)/Morgan'sMenu.elf -out=$(INTDIR)/Morgan'sMenu.oelf --lib=$(TARGET) --paid 0x3800000000000011
 
 clean:
 	rm -rf $(INTDIR) $(TARGET)
