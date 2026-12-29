@@ -29,5 +29,5 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: morgansmenu.prx
+          name: cowboy_menu.prx
           path: cowboy_menu.prx
