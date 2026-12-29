@@ -35,13 +35,13 @@ jobs:
       - name: build plugin
         run: |
           make
-          cp MorgansMenu.prx "Morgansmenu-${{ inputs.version }}.prx"
+          cp morgansMenu.prx "morgansmenu-${{ inputs.version }}.prx"
 
       - name: create release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "${{ inputs.version }}" "Morgansmenu-${{ inputs.version }}.prx" \
+          gh release create "${{ inputs.version }}" "morgansmenu-${{ inputs.version }}.prx" \
             --repo "${{ github.repository }}" \
             --title "Morgansmenu${{ inputs.version }}" \
             --notes "RDR2 PS4 mod menu (CUSA08519, game 1.32). Open with D-pad Right + Square. Drop the prx in /data/GoldHEN/plugins/ and add it under [CUSA08519] in plugins.ini."
